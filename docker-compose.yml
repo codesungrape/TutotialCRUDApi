@@ -1,0 +1,27 @@
+services:
+  db:
+    container_name: postgres-spring-boot
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: amigoscode
+      POSTGRES_PASSWORD: password
+      PGDATA: /data/postgres
+    volumes:
+      # This mounts the named volume 'db' (defined below) into the container.
+      - db:/data/postgres
+    ports:
+      # Maps port 5332 on your local machine to port 5432 inside the container.
+      - "5999:5432"
+    networks:
+      # This connects the 'db' service to the network named 'db' (defined below).
+      - db
+    restart: unless-stopped
+
+# TOP-LEVEL key, it defines the custom networks your services can use.
+networks:
+  db:
+    driver: bridge
+
+# TOP-LEVEL key, it defines the persistent storage volumes.
+volumes:
+  db:
